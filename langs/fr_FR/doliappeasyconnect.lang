@@ -1,0 +1,47 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleDoliAppEasyConnectName'
+ModuleDoliAppEasyConnectName = DoliApp Connexion Facile
+# Module description 'ModuleDoliAppEasyConnectDesc'
+ModuleDoliAppEasyConnectDesc = Vérification des prérequis pour l'application mobile DoliApp
+
+#
+# Admin page
+#
+DoliAppEasyConnectSetup = DoliApp Connexion Facile - Vérification des prérequis
+Settings = Settings
+DoliAppEasyConnectSetupPage = Vérification des prérequis pour DoliApp
+PrerequisitesChecks = Vérifications prérequis
+Prerequisites = Prérequis
+DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK = Version Dolibarr
+DolibarrVersionCheckHelpMessage = DoliApp est compatible avec Dolibarr v18 et supérieure. Si vous utilisez une version plus ancienne, veuillez vérifier avec votre administrateur système ou votre fournisseur Dolibarr pour une mise à niveau.
+
+NewSection=New section
+DOLIAPPEASYCONNECT_MYPARAM1 = My param 1
+DOLIAPPEASYCONNECT_MYPARAM1Tooltip = My param 1 tooltip
+DOLIAPPEASYCONNECT_MYPARAM2=My param 2
+DOLIAPPEASYCONNECT_MYPARAM2Tooltip=My param 2 tooltip
+
+
+#
+# About page
+#
+About = About
+DoliAppEasyConnectAbout = A propos de DoliApp Connexion Facile
+DoliAppEasyConnectAboutPage = Page à propos de DoliApp Connexion Facile
+
+#
+# Sample page
+#
+DoliAppEasyConnectArea = Home DoliApp Connexion Facile
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description
