@@ -95,7 +95,7 @@ function checkDolibarrVersionCompatibleDoliApp(): bool
 	if (version_compare(DOL_VERSION, '18.0', '>=')) {
 		$DolibarrMinCompatibleDoliApp = true;
 	}
-	if (version_compare(DOL_VERSION, '22.0', '<=')) {
+	if (version_compare(DOL_VERSION, '23.0', '<=')) {
 		$DolibarrMaxCompatibleDoliApp = true;
 	}
 	return $DolibarrMinCompatibleDoliApp && $DolibarrMaxCompatibleDoliApp;

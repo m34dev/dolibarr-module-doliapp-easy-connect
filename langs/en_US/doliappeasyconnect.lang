@@ -18,7 +18,7 @@ DoliAppEasyConnectSetupPage = Check prerequisites for DoliApp
 PrerequisitesChecks = Prerequisites Checks
 Prerequisites = Prerequisites
 DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK = Dolibarr version
-DolibarrVersionCheckHelpMessage = DoliApp is compatible with Dolibarr v18 and above. If you are using an older version, please check with you systems administrator or Dolibarr provider for an upgrade.
+DolibarrVersionCheckHelpMessage = DoliApp is compatible with Dolibarr v18 upto v22. If you are using an older version, please check with you systems administrator or Dolibarr provider for an upgrade.
 
 NewSection=New section
 DOLIAPPEASYCONNECT_MYPARAM1 = My param 1

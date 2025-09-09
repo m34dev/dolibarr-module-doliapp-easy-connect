@@ -107,13 +107,16 @@ if (!$user->admin) {
 	accessforbidden();
 }
 
+// Perform DoliApp prerequisites checks
+$dolibarrVersionCompatibleDoliApp = checkDolibarrVersionCompatibleDoliApp();
 
 // Enter here all parameters in your setup page
 
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK');
-$item->fieldOverride = DOL_VERSION;
+$item->fieldValue = DOL_VERSION;
+$item->fieldAttr['disabled'] = 'disabled';
 $item->helpText = $langs->transnoentities('DolibarrVersionCheckHelpMessage');
-$item->cssClass = 'minwidth500';
+$item->cssClass = $dolibarrVersionCompatibleDoliApp ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
 
 // Setup conf for selection of an URL
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM1');
