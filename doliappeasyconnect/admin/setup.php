@@ -110,6 +110,11 @@ if (!$user->admin) {
 
 // Enter here all parameters in your setup page
 
+$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK');
+$item->fieldOverride = "Dolibarr v22.0.1";
+$item->helpText = $langs->transnoentities('DolibarrVersionCheckHelpMessage');
+$item->cssClass = 'minwidth500';
+
 // Setup conf for selection of an URL
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM1');
 $item->fieldParams['isMandatory'] = 1;
@@ -335,7 +340,7 @@ print load_fiche_titre($langs->trans($title), $linkback, 'title_setup');
 
 // Configuration header
 $head = doliappeasyconnectAdminPrepareHead();
-print dol_get_fiche_head($head, 'settings', $langs->trans($title), -1, "doliappeasyconnect@doliappeasyconnect");
+print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "doliappeasyconnect@doliappeasyconnect");
 
 // Setup page goes here
 echo '<span class="opacitymedium">'.$langs->trans("DoliAppEasyConnectSetupPage").'</span><br><br>';

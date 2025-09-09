@@ -66,9 +66,9 @@ class modDoliAppEasyConnect extends DolibarrModules
 
 		// DESCRIPTION_FLAG
 		// Module description, used if translation string 'ModuleDoliAppEasyConnectDesc' not found (DoliAppEasyConnect is name of module).
-		$this->description = "DoliAppEasyConnectDescription";
+		$this->description = "Check prerequisites for DoliApp mobile application";
 		// Used only if file README.md and README-LL.md not found.
-		$this->descriptionlong = "DoliAppEasyConnectDescription";
+		$this->descriptionlong = "Check prerequisites for DoliApp mobile application";
 
 		// Author
 		$this->editor_name = 'M34D';
