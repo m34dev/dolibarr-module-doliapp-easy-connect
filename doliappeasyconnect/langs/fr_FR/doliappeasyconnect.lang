@@ -1,0 +1,42 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleDoliAppEasyConnectName'
+ModuleDoliAppEasyConnectName = DoliAppEasyConnect
+# Module description 'ModuleDoliAppEasyConnectDesc'
+ModuleDoliAppEasyConnectDesc = DoliAppEasyConnect description
+
+#
+# Admin page
+#
+DoliAppEasyConnectSetup = DoliAppEasyConnect setup
+Settings = Settings
+DoliAppEasyConnectSetupPage = DoliAppEasyConnect setup page
+NewSection=New section
+DOLIAPPEASYCONNECT_MYPARAM1 = My param 1
+DOLIAPPEASYCONNECT_MYPARAM1Tooltip = My param 1 tooltip
+DOLIAPPEASYCONNECT_MYPARAM2=My param 2
+DOLIAPPEASYCONNECT_MYPARAM2Tooltip=My param 2 tooltip
+
+
+#
+# About page
+#
+About = About
+DoliAppEasyConnectAbout = About DoliAppEasyConnect
+DoliAppEasyConnectAboutPage = DoliAppEasyConnect about page
+
+#
+# Sample page
+#
+DoliAppEasyConnectArea = Home DoliAppEasyConnect
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description
