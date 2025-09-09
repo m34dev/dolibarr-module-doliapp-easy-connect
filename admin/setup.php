@@ -111,7 +111,7 @@ if (!$user->admin) {
 // Enter here all parameters in your setup page
 
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK');
-$item->fieldOverride = "Dolibarr v22.0.1";
+$item->fieldOverride = DOL_VERSION;
 $item->helpText = $langs->transnoentities('DolibarrVersionCheckHelpMessage');
 $item->cssClass = 'minwidth500';
 

@@ -83,3 +83,20 @@ function doliappeasyconnectAdminPrepareHead()
 
 	return $head;
 }
+
+function checkDolibarrVersionCompatibleDoliApp(): bool
+{
+	global $langs;
+	$langs->load("doliappeasyconnect@doliappeasyconnect");
+
+	$DolibarrMinCompatibleDoliApp = false;
+	$DolibarrMaxCompatibleDoliApp = false;
+
+	if (version_compare(DOL_VERSION, '18.0', '>=')) {
+		$DolibarrMinCompatibleDoliApp = true;
+	}
+	if (version_compare(DOL_VERSION, '22.0', '<=')) {
+		$DolibarrMaxCompatibleDoliApp = true;
+	}
+	return $DolibarrMinCompatibleDoliApp && $DolibarrMaxCompatibleDoliApp;
+}
