@@ -84,11 +84,13 @@ function doliappeasyconnectAdminPrepareHead()
 	return $head;
 }
 
+function checkDolibarrURLCompatibleDoliApp(): bool
+{
+	return true;
+}
+
 function checkDolibarrVersionCompatibleDoliApp(): bool
 {
-	global $langs;
-	$langs->load("doliappeasyconnect@doliappeasyconnect");
-
 	$DolibarrMinCompatibleDoliApp = false;
 	$DolibarrMaxCompatibleDoliApp = false;
 
@@ -99,4 +101,12 @@ function checkDolibarrVersionCompatibleDoliApp(): bool
 		$DolibarrMaxCompatibleDoliApp = true;
 	}
 	return $DolibarrMinCompatibleDoliApp && $DolibarrMaxCompatibleDoliApp;
+}
+
+function checkDolibarrAPIEnabled(): bool
+{
+	if (isModEnabled('api')) {
+		return true;
+	}
+	return false;
 }

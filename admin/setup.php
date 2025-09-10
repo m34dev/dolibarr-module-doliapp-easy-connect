@@ -108,16 +108,34 @@ if (!$user->admin) {
 }
 
 // Perform DoliApp prerequisites checks
+$dolibarrServerURL = $_SERVER['SERVER_NAME'];
+$dolibarrVersion = DOL_VERSION;
 $dolibarrVersionCompatibleDoliApp = checkDolibarrVersionCompatibleDoliApp();
+$dolibarrAPIEnabled = checkDolibarrAPIEnabled();
 
 // Enter here all parameters in your setup page
 
+// Dolibarr URL check
+$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRURLCHECK');
+$item->fieldValue = $dolibarrServerURL;
+$item->fieldAttr['readonly'] = 'readonly';
+$item->helpText = $langs->transnoentities('DolibarrUrlCheckHelpMessage');
+
+// Dolibarr version check
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK');
-$item->fieldValue = DOL_VERSION;
-$item->fieldAttr['disabled'] = 'disabled';
+$item->fieldValue = $dolibarrVersion;
+$item->fieldAttr['readonly'] = 'readonly';
 $item->helpText = $langs->transnoentities('DolibarrVersionCheckHelpMessage');
 $item->cssClass = $dolibarrVersionCompatibleDoliApp ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
 
+// Dolibarr API check
+$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPICHECK');
+$item->fieldValue = $dolibarrAPIEnabled ? $langs->trans('Enabled') : $langs->trans('Disabled');;
+$item->fieldAttr['readonly'] = 'readonly';
+$item->helpText = $langs->transnoentities('DolibarrApiCheckHelpMessage');
+$item->cssClass = $dolibarrAPIEnabled ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
+
+/*
 // Setup conf for selection of an URL
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM1');
 $item->fieldParams['isMandatory'] = 1;
@@ -194,7 +212,7 @@ $item->fieldOverride = "Value forced, can't be modified";
 $item->cssClass = 'minwidth500';
 
 //$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM13')->setAsDate();	// Not yet implemented
-
+*/
 // End of definition of parameters
 
 
@@ -349,21 +367,15 @@ print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "dol
 echo '<span class="opacitymedium">'.$langs->trans("DoliAppEasyConnectSetupPage").'</span><br><br>';
 
 
-/*if ($action == 'edit') {
- print $formSetup->generateOutput(true);
- print '<br>';
- } elseif (!empty($formSetup->items)) {
- print $formSetup->generateOutput();
- print '<div class="tabsAction">';
- print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?action=edit&token='.newToken().'">'.$langs->trans("Modify").'</a>';
- print '</div>';
- }
- */
-if (!empty($formSetup->items)) {
+if ($action == 'edit') {
 	print $formSetup->generateOutput(true);
 	print '<br>';
+} elseif (!empty($formSetup->items)) {
+	print $formSetup->generateOutput();
+	print '<div class="tabsAction">';
+	print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?action=edit&token='.newToken().'">'.$langs->trans("Modify").'</a>';
+	print '</div>';
 }
-
 
 foreach ($myTmpObjects as $myTmpObjectKey => $myTmpObjectArray) {
 	if (!empty($myTmpObjectArray['includerefgeneration'])) {
