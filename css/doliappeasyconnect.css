@@ -1,9 +1,14 @@
-td.doliappeasyconnectCompatibilityOK {
+input.doliappeasyconnectCompatibilityOK {
 	color: white;
 	background-color: green;
 }
 
-td.doliappeasyconnectCompatibilityKO {
+input.doliappeasyconnectCompatibilityKO {
 	color: white;
 	background-color: red;
+}
+
+input.doliappeasyconnectCompatibilityWarning {
+    color: white;
+    background-color: orange;
 }

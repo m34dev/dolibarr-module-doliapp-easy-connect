@@ -17,12 +17,14 @@ Settings = Settings
 DoliAppEasyConnectSetupPage = Vérification des prérequis pour DoliApp
 PrerequisitesChecks = Vérifications prérequis
 Prerequisites = Prérequis
-DOLIAPPEASYCONNECT_DOLIBARRURLCHECK = Adresse serveur Dolibarr
+DOLIAPPEASYCONNECT_DOLIBARRURLCHECK = Adresse serveur
 DolibarrUrlCheckHelpMessage = Votre adresse URL Dolibarr doit être acessible depuis internet ou à travers un VPN pour que DoliApp puisse fonctionner.
 DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK = Version Dolibarr
 DolibarrVersionCheckHelpMessage = DoliApp est compatible de Dolibarr v18 jusqu'à la v22. Si vous utilisez une version plus ancienne, veuillez vérifier avec votre administrateur système ou votre fournisseur Dolibarr pour une mise à niveau.
-DOLIAPPEASYCONNECT_DOLIBARRAPICHECK = Module API Dolibarr
+DOLIAPPEASYCONNECT_DOLIBARRAPICHECK = Module API
 DolibarrApiCheckHelpMessage = Le module API de Dolibarr doit être activé pour que DoliApp puisse fonctionner.
+DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK = API Login
+DolibarrApiLoginCheckHelpMessage = DoliApp fonctionne mieux si le login API est disponible.
 
 NewSection=New section
 DOLIAPPEASYCONNECT_MYPARAM1 = My param 1

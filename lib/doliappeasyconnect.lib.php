@@ -91,22 +91,27 @@ function checkDolibarrURLCompatibleDoliApp(): bool
 
 function checkDolibarrVersionCompatibleDoliApp(): bool
 {
-	$DolibarrMinCompatibleDoliApp = false;
-	$DolibarrMaxCompatibleDoliApp = false;
-
 	if (version_compare(DOL_VERSION, '18.0', '>=')) {
-		$DolibarrMinCompatibleDoliApp = true;
+		return true;
+	} else {
+		return false;
 	}
-	if (version_compare(DOL_VERSION, '23.0', '<=')) {
-		$DolibarrMaxCompatibleDoliApp = true;
-	}
-	return $DolibarrMinCompatibleDoliApp && $DolibarrMaxCompatibleDoliApp;
 }
 
 function checkDolibarrAPIEnabled(): bool
 {
 	if (isModEnabled('api')) {
 		return true;
+	} else {
+		return false;
 	}
-	return false;
+}
+
+function checkDolibarrAPILoginDisabled(): bool
+{
+	if (getDolGlobalString('API_DISABLE_LOGIN_API')) {
+		return true;
+	} else {
+		return false;
+	}
 }

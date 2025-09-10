@@ -112,6 +112,7 @@ $dolibarrServerURL = $_SERVER['SERVER_NAME'];
 $dolibarrVersion = DOL_VERSION;
 $dolibarrVersionCompatibleDoliApp = checkDolibarrVersionCompatibleDoliApp();
 $dolibarrAPIEnabled = checkDolibarrAPIEnabled();
+$dolibarrAPILoginDisabled = checkDolibarrAPILoginDisabled();
 
 // Enter here all parameters in your setup page
 
@@ -134,6 +135,13 @@ $item->fieldValue = $dolibarrAPIEnabled ? $langs->trans('Enabled') : $langs->tra
 $item->fieldAttr['readonly'] = 'readonly';
 $item->helpText = $langs->transnoentities('DolibarrApiCheckHelpMessage');
 $item->cssClass = $dolibarrAPIEnabled ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
+
+// Dolibarr API login check
+$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK');
+$item->fieldValue = $dolibarrAPILoginDisabled ? $langs->trans('Disabled') : $langs->trans('Available');;
+$item->fieldAttr['readonly'] = 'readonly';
+$item->helpText = $langs->transnoentities('DolibarrApiLoginCheckHelpMessage');
+$item->cssClass = $dolibarrAPILoginDisabled ? 'doliappeasyconnectCompatibilityWarning' : 'doliappeasyconnectCompatibilityOK';
 
 /*
 // Setup conf for selection of an URL
