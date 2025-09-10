@@ -1,9 +1,5 @@
 # Translation file
 
-#
-# Generic
-#
-
 # Module label 'ModuleDoliAppEasyConnectName'
 ModuleDoliAppEasyConnectName = DoliApp Easy Connect
 # Module description 'ModuleDoliAppEasyConnectDesc'
@@ -25,29 +21,3 @@ DOLIAPPEASYCONNECT_DOLIBARRAPICHECK = API module
 DolibarrApiCheckHelpMessage = DoliApp requires the Dolibarr API module to be enabled.
 DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK = API login
 DolibarrApiLoginCheckHelpMessage = DoliApp works better when API login is available. If API_DISABLE_LOGIN_API constant is enabled, please connect DoliApp directly with an API key.
-
-NewSection=New section
-DOLIAPPEASYCONNECT_MYPARAM1 = My param 1
-DOLIAPPEASYCONNECT_MYPARAM1Tooltip = My param 1 tooltip
-DOLIAPPEASYCONNECT_MYPARAM2=My param 2
-DOLIAPPEASYCONNECT_MYPARAM2Tooltip=My param 2 tooltip
-
-
-#
-# About page
-#
-About = About
-DoliAppEasyConnectAbout = About DoliApp Easy Connect
-DoliAppEasyConnectAboutPage = DoliApp Easy Connect about page
-
-#
-# Sample page
-#
-DoliAppEasyConnectArea = Home DoliApp Easy Connect
-MyPageName = My page name
-
-#
-# Sample widget
-#
-MyWidget = My widget
-MyWidgetDescription = My widget description
