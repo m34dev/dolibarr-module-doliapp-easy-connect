@@ -138,10 +138,6 @@ $item->cssClass = $dolibarrVersionCompatibleDoliApp ? 'doliappeasyconnectCompati
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPICHECK');
 $item->setAsTitle();
 
-if (!$dolibarrAPIEnabled) {
-	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('Activate API module'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');
-}
-
 // Dolibarr API check
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPIMODULECHECK');
 $item->fieldValue = $dolibarrAPIEnabled ? $langs->trans('Enabled') : $langs->trans('Disabled');;
@@ -158,6 +154,9 @@ $item->cssClass = $dolibarrAPILoginDisabled ? 'doliappeasyconnectCompatibilityWa
 
 // End of definition of parameters
 
+if (!$dolibarrAPIEnabled) {
+	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('ActivateAPIModule'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');;
+}
 
 $setupnotempty += count($formSetup->items);
 
