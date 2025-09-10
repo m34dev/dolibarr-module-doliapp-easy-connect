@@ -109,6 +109,9 @@ function checkDolibarrAPIEnabled(): bool
 
 function checkDolibarrAPILoginDisabled(): bool
 {
+	if (!isModEnabled('api')) {
+		return true;
+	}
 	if (getDolGlobalString('API_DISABLE_LOGIN_API')) {
 		return true;
 	} else {

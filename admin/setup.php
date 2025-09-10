@@ -57,6 +57,7 @@ if (!$res) {
 
 // Libraries
 require_once DOL_DOCUMENT_ROOT."/core/lib/admin.lib.php";
+require_once DOL_DOCUMENT_ROOT.'/core/lib/modulebuilder.lib.php';
 require_once '../lib/doliappeasyconnect.lib.php';
 //require_once "../class/myclass.class.php";
 
@@ -116,6 +117,10 @@ $dolibarrAPILoginDisabled = checkDolibarrAPILoginDisabled();
 
 // Enter here all parameters in your setup page
 
+// Dolibarr server checks
+$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRSERVERCHECK');
+$item->setAsTitle();
+
 // Dolibarr URL check
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRURLCHECK');
 $item->fieldValue = $dolibarrServerURL;
@@ -129,11 +134,19 @@ $item->fieldAttr['readonly'] = 'readonly';
 $item->helpText = $langs->transnoentities('DolibarrVersionCheckHelpMessage');
 $item->cssClass = $dolibarrVersionCompatibleDoliApp ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
 
-// Dolibarr API check
+// Dolibarr API checks
 $item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPICHECK');
+$item->setAsTitle();
+
+if (!$dolibarrAPIEnabled) {
+	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('Activate API module'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');
+}
+
+// Dolibarr API check
+$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPIMODULECHECK');
 $item->fieldValue = $dolibarrAPIEnabled ? $langs->trans('Enabled') : $langs->trans('Disabled');;
 $item->fieldAttr['readonly'] = 'readonly';
-$item->helpText = $langs->transnoentities('DolibarrApiCheckHelpMessage');
+$item->helpText = $langs->transnoentities('DolibarrApiModuleCheckHelpMessage');
 $item->cssClass = $dolibarrAPIEnabled ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
 
 // Dolibarr API login check
@@ -143,84 +156,6 @@ $item->fieldAttr['readonly'] = 'readonly';
 $item->helpText = $langs->transnoentities('DolibarrApiLoginCheckHelpMessage');
 $item->cssClass = $dolibarrAPILoginDisabled ? 'doliappeasyconnectCompatibilityWarning' : 'doliappeasyconnectCompatibilityOK';
 
-/*
-// Setup conf for selection of an URL
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM1');
-$item->fieldParams['isMandatory'] = 1;
-$item->fieldAttr['placeholder'] = (empty($_SERVER['HTTPS']) ? 'http://' : 'https://') . $_SERVER['HTTP_HOST'];
-$item->cssClass = 'minwidth500';
-
-// Setup conf for selection of a simple string input
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM2');
-$item->defaultFieldValue = 'default value';
-$item->fieldAttr['placeholder'] = 'A placeholder here';
-$item->helpText = 'Tooltip text';
-
-// Setup conf for selection of a simple textarea input but we replace the text of field title
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM3');
-$item->nameText = $item->getNameText().' more html text ';
-
-// Setup conf for a selection of a Thirdparty
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM4');
-$item->setAsThirdpartyType();
-
-// Setup conf for a selection of a boolean
-$formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM5')->setAsYesNo();
-
-// Setup conf for a selection of an Email template of type thirdparty
-$formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM6')->setAsEmailTemplate('thirdparty');
-
-// Setup conf for a selection of a secured key
-//$formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM7')->setAsSecureKey();
-
-// Setup conf for a selection of a Product
-$formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM8')->setAsProduct();
-
-// Add a title for a new section
-$formSetup->newItem('NewSection')->setAsTitle();
-
-$TField = array(
-	'test01' => $langs->trans('test01'),
-	'test02' => $langs->trans('test02'),
-	'test03' => $langs->trans('test03'),
-	'test04' => $langs->trans('test04'),
-	'test05' => $langs->trans('test05'),
-	'test06' => $langs->trans('test06'),
-);
-
-// Setup conf for a simple combo list
-$formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM9')->setAsSelect($TField);
-
-// Setup conf for a multiselect combo list
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM10');
-$item->setAsMultiSelect($TField);
-$item->helpText = $langs->transnoentities('DOLIAPPEASYCONNECT_MYPARAM10');
-
-// Setup conf for a category selection
-$formSetup->newItem('DOLIAPPEASYCONNECT_CATEGORY_ID_XXX')->setAsCategory('product');
-
-// Setup conf DOLIAPPEASYCONNECT_MYPARAM10
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM10');
-$item->setAsColor();
-$item->defaultFieldValue = '#FF0000';
-//$item->fieldValue = '';
-//$item->fieldAttr = array() ; // fields attribute only for compatible fields like input text
-//$item->fieldOverride = false; // set this var to override field output will override $fieldInputOverride and $fieldOutputOverride too
-//$item->fieldInputOverride = false; // set this var to override field input
-//$item->fieldOutputOverride = false; // set this var to override field output
-
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM11')->setAsHtml();
-$item->nameText = $item->getNameText().' more html text ';
-$item->fieldInputOverride = '';
-$item->helpText = $langs->transnoentities('HelpMessage');
-$item->cssClass = 'minwidth500';
-
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM12');
-$item->fieldOverride = "Value forced, can't be modified";
-$item->cssClass = 'minwidth500';
-
-//$item = $formSetup->newItem('DOLIAPPEASYCONNECT_MYPARAM13')->setAsDate();	// Not yet implemented
-*/
 // End of definition of parameters
 
 
@@ -346,6 +281,15 @@ if ($action == 'updateMask') {
 		$constforval = 'DOLIAPPEASYCONNECT_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
 		dolibarr_del_const($db, $constforval, $conf->entity);
 	}
+} elseif ($action == 'activateapimodule') {
+	$resarray = activateModule('modApi');
+	if (!empty($resarray['errors'])) {
+		setEventMessages('', $resarray['errors'], 'errors');
+	} else {
+		setEventMessages($langs->trans("ModuleEnabled"), null, 'mesgs');
+	}
+	header("Location: ".$_SERVER["PHP_SELF"].'?token='.newToken());
+	exit;
 }
 
 $action = 'edit';
@@ -369,17 +313,17 @@ print load_fiche_titre($langs->trans($title), $linkback, 'title_setup');
 
 // Configuration header
 $head = doliappeasyconnectAdminPrepareHead();
-print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "doliappeasyconnect@doliappeasyconnect");
+print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "object_doliappeasyconnect@doliappeasyconnect");
 
 // Setup page goes here
 echo '<span class="opacitymedium">'.$langs->trans("DoliAppEasyConnectSetupPage").'</span><br><br>';
 
 
 if ($action == 'edit') {
-	print $formSetup->generateOutput(true);
+	print $formSetup->generateOutput(true, true);
 	print '<br>';
 } elseif (!empty($formSetup->items)) {
-	print $formSetup->generateOutput();
+	print $formSetup->generateOutput(false, true);
 	print '<div class="tabsAction">';
 	print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?action=edit&token='.newToken().'">'.$langs->trans("Modify").'</a>';
 	print '</div>';

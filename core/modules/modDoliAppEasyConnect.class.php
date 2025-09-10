@@ -47,20 +47,20 @@ class modDoliAppEasyConnect extends DolibarrModules
 
 		// Id for module (must be unique).
 		// Use here a free id (See in Home -> System information -> Dolibarr for list of used modules id).
-		$this->numero = 340000; // TODO Go on page https://wiki.dolibarr.org/index.php/List_of_modules_id to reserve an id number for your module
+		$this->numero = 340000;
 
 		// Key text used to identify module (for permissions, menus, etc...)
 		$this->rights_class = 'doliappeasyconnect';
 
 		// Family can be 'base' (core modules),'crm','financial','hr','projects','products','ecm','technic' (transverse modules),'interface' (link with external tools),'other','...'
 		// It is used to group modules by family in module setup page
-		$this->family = "other";
+		$this->family = "interface";
 
 		// Module position in the family on 2 digits ('01', '10', '20', ...)
 		$this->module_position = '90';
 
 		// Gives the possibility for the module, to provide his own family info and position of this family (Overwrite $this->family and $this->module_position. Avoid this)
-		//$this->familyinfo = array('myownfamily' => array('position' => '01', 'label' => $langs->trans("MyOwnFamily")));
+		$this->familyinfo = array('M34D' => array('position' => '01', 'label' => $langs->trans("M34D")));
 		// Module label (no space allowed), used if translation string 'ModuleDoliAppEasyConnectName' not found (DoliAppEasyConnect is name of module).
 		$this->name = preg_replace('/^mod/i', '', get_class($this));
 
@@ -73,12 +73,12 @@ class modDoliAppEasyConnect extends DolibarrModules
 		// Author
 		$this->editor_name = 'M34D';
 		$this->editor_url = 'https://m34d.com';		// Must be an external online web site
-		$this->editor_squarred_logo = '';					// Must be image filename into the module/img directory followed with @modulename. Example: 'myimage.png@doliappeasyconnect'
+		$this->editor_squarred_logo = 'logoSquareM34D.png@doliappeasyconnect';					// Must be image filename into the module/img directory followed with @modulename. Example: 'myimage.png@doliappeasyconnect'
 
 		// Possible values for version are: 'development', 'experimental', 'dolibarr', 'dolibarr_deprecated', 'experimental_deprecated' or a version string like 'x.y.z'
 		$this->version = '1.0.0';
 		// Url to the file with your last numberversion of this module
-		//$this->url_last_version = 'http://www.example.com/versionmodule.txt';
+		$this->url_last_version = 'https://m34d.com/data/files/versionmodule.txt';
 
 		// Key used in llx_const table to save module status enabled/disabled (where DOLIAPPEASYCONNECT is value of property name of module in uppercase)
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
@@ -87,7 +87,7 @@ class modDoliAppEasyConnect extends DolibarrModules
 		// If file is in theme/yourtheme/img directory under name object_pictovalue.png, use this->picto='pictovalue'
 		// If file is in module/img directory under name object_pictovalue.png, use this->picto='pictovalue@module'
 		// To use a supported fa-xxx css style of font awesome, use this->picto='xxx'
-		$this->picto = 'fa-file';
+		$this->picto = 'doliappeasyconnect@doliappeasyconnect';;
 
 		// Define some features supported by module (triggers, login, substitutions, menus, css, etc...)
 		$this->module_parts = array(
@@ -156,9 +156,9 @@ class modDoliAppEasyConnect extends DolibarrModules
 		$this->langfiles = array("doliappeasyconnect@doliappeasyconnect");
 
 		// Prerequisites
-		$this->phpmin = array(7, 1); // Minimum version of PHP required by module
+		$this->phpmin = array(7, 4); // Minimum version of PHP required by module
 		// $this->phpmax = array(8, 0); // Maximum version of PHP required by module
-		$this->need_dolibarr_version = array(19, -3); // Minimum version of Dolibarr required by module
+		$this->need_dolibarr_version = array(18, 0); // Minimum version of Dolibarr required by module
 		// $this->max_dolibarr_version = array(19, -3); // Maximum version of Dolibarr required by module
 		$this->need_javascript_ajax = 0;
 
