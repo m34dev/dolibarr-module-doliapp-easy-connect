@@ -91,7 +91,7 @@ function checkDolibarrURLCompatibleDoliApp(): bool
 
 function checkDolibarrVersionCompatibleDoliApp(): bool
 {
-	if (version_compare(DOL_VERSION, '18.0', '>=')) {
+	if (version_compare(DOL_VERSION, '18.0.0', '>=')) {
 		return true;
 	} else {
 		return false;

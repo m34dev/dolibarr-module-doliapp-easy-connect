@@ -24,7 +24,7 @@ DolibarrVersionCheckHelpMessage = DoliApp is compatible with Dolibarr v18 upto v
 DOLIAPPEASYCONNECT_DOLIBARRAPICHECK = API module
 DolibarrApiCheckHelpMessage = DoliApp requires the Dolibarr API module to be enabled.
 DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK = API login
-DolibarrApiLoginCheckHelpMessage = DoliApp works better when API login is available.
+DolibarrApiLoginCheckHelpMessage = DoliApp works better when API login is available. If API_DISABLE_LOGIN_API constant is enabled, please connect DoliApp directly with an API key.
 
 NewSection=New section
 DOLIAPPEASYCONNECT_MYPARAM1 = My param 1
