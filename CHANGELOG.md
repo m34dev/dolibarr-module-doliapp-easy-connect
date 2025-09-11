@@ -10,6 +10,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Updated CI pipeline
 
-## [1.0.1] - 2025-09-11
+## [1.0.0] - 2025-09-11
 
 Initial version containing DoliApp prerequisites checks
