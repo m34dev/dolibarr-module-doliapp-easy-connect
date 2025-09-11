@@ -22,7 +22,7 @@ go to menu `Home> Setup> Modules> Deploy external module` and upload the zip fil
 
 Note: If this screen tells you that there is no "custom" directory, check that your setup is correct:
 
-- In your Dolibarr installation directory, edit the `htdocs/conf/conf.php` file and check that following lines are not commented:
+- In your Dolibarr installation directory, edit the `htdocs/conf/conf.php` file and check that the following lines are not commented:
 
     ```php
     //$dolibarr_main_url_root_alt ...
