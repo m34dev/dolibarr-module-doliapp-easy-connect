@@ -6,7 +6,7 @@ DoliApp Easy Connect is a third party Dolibarr module that allows you to check t
 
 Find out more on DoliApp here https://doliapp.eu
 
-You can download DoliApp for iOS/iPadOS from the Apple App Store here https://apps.apple.com/app/doliapp/id6744886071
+You can download DoliApp for iOS/iPadOS from the Apple App Store here https://download.doliapp.eu
 
 ## Installation
 

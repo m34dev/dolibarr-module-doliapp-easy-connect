@@ -330,10 +330,6 @@ print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "set
 // Setup page goes here
 echo '<span class="opacitymedium">'.$langs->trans("DoliAppEasyConnectSetupPage").'</span><br><br>';
 
-echo '	<div class="titre inline-block">
-			<span class="inline-block valignmiddle">'.$langs->trans('DownloadDoliApp').' <a href="'.$langs->trans('DownloadDoliAppLink').'" target="_blank">'.$langs->trans('DownloadDoliAppLink').'</a></span><br><br>
-		</div>';
-
 if ($action == 'edit') {
 	print $formSetup->generateOutput(true, true);
 	print '<br>';
@@ -607,6 +603,15 @@ foreach ($myTmpObjects as $myTmpObjectKey => $myTmpObjectArray) {
 
 if (empty($setupnotempty)) {
 	print '<br>'.$langs->trans("NothingToSetup");
+}
+if ($dolibarrVersionCompatibleDoliApp && $dolibarrAPIEnabled) {
+	$checkPicto = img_picto('', 'check', 0, 0, 0, 1);
+	echo '<div class="titre center">
+			<span class="valignmiddle">'.$checkPicto.' '.$langs->trans('DownloadDoliApp').'</span><br><br>
+				<a href="'.$langs->trans('DownloadDoliAppLink').'" style="display: inline-block;">
+					<img src="'.$langs->trans('DownloadDoliAppLinkImg').'" alt="'.$langs->trans('DownloadDoliAppLinkImgAlt').'" style="width: 259px; height: 82px; vertical-align: middle; object-fit: contain;" />
+				</a>
+		</div>';
 }
 
 // Page end

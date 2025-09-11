@@ -28,5 +28,7 @@ ActivateAPIModule = Activer module API
 ActivateAPILogin = Activer login API
 APILoginEnabled = Login API activé
 EnableAPILoginError = Erreur activation login API
-DownloadDoliApp = Téléchargez DoliApp pour iOS/iPadOS depuis l'Apple App Store :
-DownloadDoliAppLink = https://telecharger.doliapp.fr
+DownloadDoliApp = Votre Dolibarr est compatible avec DoliApp. Téléchargez l'application pour iOS/iPadOS depuis l'Apple App Store.
+DownloadDoliAppLink = https://apps.apple.com/fr/app/doliapp/id6744886071?itscg=30200&itsct=apps_box_badge&mttnsubad=6744886071
+DownloadDoliAppLinkImg = https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/fr-fr?releaseDate=1754179200
+DownloadDoliAppLinkImgAlt = Télécharger dans l’App Store

@@ -7,4 +7,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 1.0.0
 
-Initial version with DoliApp prerequisites checks
+Initial version containing DoliApp prerequisites checks
