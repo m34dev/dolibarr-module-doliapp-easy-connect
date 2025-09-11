@@ -25,3 +25,6 @@ DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK = Login API
 DolibarrApiLoginCheckHelpMessage = DoliApp fonctionne mieux si le login API est disponible. Si la constante API_DISABLE_LOGIN_API est activée, merci de connecter DoliApp directement avec une clé API.
 APIModuleEnabled = Module API activé
 ActivateAPIModule = Activer module API
+ActivateAPILogin = Activer login API
+APILoginEnabled = Login API activé
+EnableAPILoginError = Erreur activation login API

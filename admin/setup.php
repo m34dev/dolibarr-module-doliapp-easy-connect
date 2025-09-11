@@ -154,8 +154,17 @@ $item->cssClass = $dolibarrAPILoginDisabled ? 'doliappeasyconnectCompatibilityWa
 
 // End of definition of parameters
 
+$formSetup->htmlBeforeOutputForm = '
+	<div class="titre inline-block">
+		<span class="inline-block valignmiddle">'.$langs->trans('DownloadDoliApp').'</span>
+	</div>';
+
 if (!$dolibarrAPIEnabled) {
 	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('ActivateAPIModule'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');;
+}
+
+if ($dolibarrAPIEnabled && $dolibarrAPILoginDisabled) {
+	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('ActivateAPILogin'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapilogin&token='.newToken(), 'action-activate-api-login');;
 }
 
 $setupnotempty += count($formSetup->items);
@@ -285,7 +294,16 @@ if ($action == 'updateMask') {
 	if (!empty($resarray['errors'])) {
 		setEventMessages('', $resarray['errors'], 'errors');
 	} else {
-		setEventMessages($langs->trans("ModuleEnabled"), null, 'mesgs');
+		setEventMessages($langs->trans("APIModuleEnabled"), null, 'mesgs');
+	}
+	header("Location: ".$_SERVER["PHP_SELF"].'?token='.newToken());
+	exit;
+}  elseif ($action == 'activateapilogin') {
+	$res = dolibarr_set_const($db, 'API_DISABLE_LOGIN_API', '0', 'chaine', 0, '', $conf->entity);
+	if ($res == 1) {
+		setEventMessages($langs->trans("APILoginEnabled"), null, 'mesgs');
+	} else {
+		setEventMessages($langs->trans("EnableAPILoginError"), [], 'errors');
 	}
 	header("Location: ".$_SERVER["PHP_SELF"].'?token='.newToken());
 	exit;
@@ -308,11 +326,11 @@ llxHeader('', $langs->trans($title), $help_url, '', 0, 0, '', '', '', 'mod-dolia
 // Subheader
 $linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1').'">'.$langs->trans("BackToModuleList").'</a>';
 
-print load_fiche_titre($langs->trans($title), $linkback, 'title_setup');
+print load_fiche_titre($langs->trans($title), $linkback, 'object_doliappeasyconnect@doliappeasyconnect');
 
 // Configuration header
 $head = doliappeasyconnectAdminPrepareHead();
-print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "object_doliappeasyconnect@doliappeasyconnect");
+print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "setup");
 
 // Setup page goes here
 echo '<span class="opacitymedium">'.$langs->trans("DoliAppEasyConnectSetupPage").'</span><br><br>';
