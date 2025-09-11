@@ -71,7 +71,7 @@ class modDoliAppEasyConnect extends DolibarrModules
 		$this->descriptionlong = "Check prerequisites for DoliApp mobile application";
 
 		// Author
-		$this->editor_name = 'M34D';
+		$this->editor_name = 'M34D - William Mead';
 		$this->editor_url = 'https://m34d.com';		// Must be an external online web site
 		$this->editor_squarred_logo = 'logoSquareM34D.png@doliappeasyconnect';					// Must be image filename into the module/img directory followed with @modulename. Example: 'myimage.png@doliappeasyconnect'
 
