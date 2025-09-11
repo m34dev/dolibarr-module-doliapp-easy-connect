@@ -33,20 +33,14 @@
  */
 $listOfModuleContent = [
 	'admin',
-	'ajax',
-	'backport',
-	'class',
-	'css',
-	'COPYING',
 	'core',
+    'css',
+	'docs',
 	'img',
-	'js',
 	'langs',
 	'lib',
 	'sql',
-	'tpl',
 	'*.md',
-	'*.json',
 	'*.php',
 	'modulebuilder.txt',
 ];
