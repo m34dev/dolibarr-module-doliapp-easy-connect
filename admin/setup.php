@@ -154,11 +154,6 @@ $item->cssClass = $dolibarrAPILoginDisabled ? 'doliappeasyconnectCompatibilityWa
 
 // End of definition of parameters
 
-$formSetup->htmlBeforeOutputForm = '
-	<div class="titre inline-block">
-		<span class="inline-block valignmiddle">'.$langs->trans('DownloadDoliApp').'</span>
-	</div>';
-
 if (!$dolibarrAPIEnabled) {
 	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('ActivateAPIModule'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');;
 }
@@ -335,6 +330,9 @@ print dol_get_fiche_head($head, 'doliappChecks', $langs->trans($title), -1, "set
 // Setup page goes here
 echo '<span class="opacitymedium">'.$langs->trans("DoliAppEasyConnectSetupPage").'</span><br><br>';
 
+echo '	<div class="titre inline-block">
+			<span class="inline-block valignmiddle">'.$langs->trans('DownloadDoliApp').' <a href="'.$langs->trans('DownloadDoliAppLink').'" target="_blank">'.$langs->trans('DownloadDoliAppLink').'</a></span><br><br>
+		</div>';
 
 if ($action == 'edit') {
 	print $formSetup->generateOutput(true, true);

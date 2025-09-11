@@ -28,3 +28,5 @@ ActivateAPIModule = Activer module API
 ActivateAPILogin = Activer login API
 APILoginEnabled = Login API activé
 EnableAPILoginError = Erreur activation login API
+DownloadDoliApp = Téléchargez DoliApp pour iOS/iPadOS depuis l'Apple App Store :
+DownloadDoliAppLink = https://telecharger.doliapp.fr

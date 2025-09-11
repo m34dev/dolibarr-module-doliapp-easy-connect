@@ -1,8 +1,8 @@
-# DoliApp Easy Connect FOR [DOLIBARR ERP & CRM](https://www.dolibarr.org)
+# DoliApp Easy Connect for [Dolibarr ERP & CRM](https://www.dolibarr.org)
 
 ## Features
 
-DoliApp Easy Connect is a module that allows you to check the prerequisites for using the DoliApp mobile application with your Dolibarr server.
+DoliApp Easy Connect is a third party Dolibarr module that allows you to check the prerequisites for using the DoliApp mobile application with your Dolibarr server.
 
 Find out more on DoliApp here https://doliapp.eu
 
