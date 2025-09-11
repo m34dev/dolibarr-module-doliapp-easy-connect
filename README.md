@@ -8,9 +8,9 @@ Find out more on DoliApp here https://doliapp.eu
 
 You can download DoliApp for iOS/iPadOS from the Apple App Store here https://download.doliapp.eu
 
-## Installation
+## Module installation
 
-Prerequisites: You must have Dolibarr ERP & CRM software installed. You can download it from [Dolistore.org](https://www.dolibarr.org).
+Prerequisites: You must have Dolibarr ERP & CRM software installed. You can download it from [Dolibarr.org](https://www.dolibarr.org).
 You can also get a ready-to-use instance in the cloud from https://saas.dolibarr.org
 
 ### From the ZIP file and GUI interface
