@@ -1,3 +1,6 @@
 # Git attributes
 build/* export-ignore
 .git* export-ignore
+CHANGELOG.md export-ignore
+LICENSE.md export-ignore
+README.md export-ignore
