@@ -19,7 +19,7 @@ package-job:
     - echo "Packaging doliappeasyconnect module ..."
     - apt-get update -q && apt-get install -y -q git
     - mkdir artifacts/
-    - git archive --remote git@lab.frogg.it:dolibarr/doliappeasyconnect.git -o ./artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip HEAD
+    - git archive --remote https://lab.frogg.it/dolibarr/doliappeasyconnect.git -o ./artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip HEAD
     - echo "doliappeasyconnect module packaged."
   artifacts:
     name: '$CI_JOB_NAME $CI_COMMIT_SHORT_SHA'
