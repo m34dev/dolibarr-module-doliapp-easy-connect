@@ -1,1 +1,1 @@
-/doliappeasyconnect/LICENSE.md
+./doliappeasyconnect/LICENSE.md

@@ -1,1 +1,1 @@
-/doliappeasyconnect/CHANGELOG.md
+./doliappeasyconnect/CHANGELOG.md

@@ -1,1 +1,1 @@
-/doliappeasyconnect/README.md
+./doliappeasyconnect/README.md
