@@ -16,20 +16,8 @@ package-job:
   stage: package
   script:
     - echo "Packaging doliappeasyconnect module ..."
-    - mkdir artifacts
-    - mkdir doliappeasyconnect
-    - cp LICENSE.md doliappeasyconnect/LICENSE.md
-    - cp README.md doliappeasyconnect/README.md
-    - cp CHANGELOG.md doliappeasyconnect/CHANGELOG.md
-    - cp doliappeasyconnectindex.php doliappeasyconnect/doliappeasyconnectindex.php
-    - cp modulebuilder.txt doliappeasyconnect/modulebuilder.txt
-    - cp -r admin doliappeasyconnect/admin/
-    - cp -r core doliappeasyconnect/core/
-    - cp -r css doliappeasyconnect/css/
-    - cp -r img doliappeasyconnect/img/
-    - cp -r langs doliappeasyconnect/langs/
-    - cp -r lib doliappeasyconnect/lib/
-    - zip -r ./artifacts/module_doliappeasyconnect-'$CI_COMMIT_TAG'.zip ./doliappeasyconnect/
+    - mkdir artifacts/
+    - git archive --remote git@lab.frogg.it:dolibarr/doliappeasyconnect.git -o ./artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip HEAD
     - echo "doliappeasyconnect module packaged."
   artifacts:
     name: '$CI_JOB_NAME $CI_COMMIT_SHORT_SHA'
