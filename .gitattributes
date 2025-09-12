@@ -1,3 +1,4 @@
 # Git attributes
 doliappeasyconnect/build/* export-ignore
+doliappeasyconnect/build export-ignore
 .git* export-ignore
