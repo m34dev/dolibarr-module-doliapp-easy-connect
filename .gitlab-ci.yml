@@ -21,8 +21,14 @@ package-job:
     - cp LICENSE.md doliappeasyconnect/LICENSE.md
     - cp README.md doliappeasyconnect/README.md
     - cp CHANGELOG.md doliappeasyconnect/CHANGELOG.md
-    - cp doliappeasyconnect.php doliappeasyconnect/doliappeasyconnect.php
+    - cp doliappeasyconnectindex.php doliappeasyconnect/doliappeasyconnectindex.php
     - cp modulebuilder.txt doliappeasyconnect/modulebuilder.txt
+    - cp -r admin doliappeasyconnect/admin/
+    - cp -r core doliappeasyconnect/core/
+    - cp -r css doliappeasyconnect/css/
+    - cp -r img doliappeasyconnect/img/
+    - cp -r langs doliappeasyconnect/langs/
+    - cp -r lib doliappeasyconnect/lib/
     - zip -r ./artifacts/module_doliappeasyconnect-'$CI_COMMIT_TAG'.zip ./doliappeasyconnect/
     - echo "doliappeasyconnect module packaged."
   artifacts:
