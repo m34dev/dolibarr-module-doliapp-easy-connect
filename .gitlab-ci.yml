@@ -21,7 +21,7 @@ package-job:
     - cp LICENSE.md doliappeasyconnect/LICENSE.md
     - cp README.md doliappeasyconnect/README.md
     - cp CHANGELOG.md doliappeasyconnect/Changelog.md
-    - zip -r ./artifacts/module_doliappeasyconnect-'$CI_COMMIT_SHORT_SHA'.zip ./doliappeasyconnect/
+    - zip -r ./module_doliappeasyconnect-'$CI_COMMIT_SHORT_SHA'.zip ./doliappeasyconnect/
     - echo "doliappeasyconnect module packaged."
   artifacts:
     name: '$CI_JOB_NAME $CI_COMMIT_SHORT_SHA'
