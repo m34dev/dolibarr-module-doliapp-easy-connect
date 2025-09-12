@@ -17,6 +17,7 @@ package-job:
   script:
     - echo "Packaging doliappeasyconnect module ..."
     - mkdir artifacts
+    - mkdir doliappeasyconnect
     - cp LICENSE.md doliappeasyconnect/LICENSE.md
     - cp README.md doliappeasyconnect/README.md
     - cp CHANGELOG.md doliappeasyconnect/CHANGELOG.md
