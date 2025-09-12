@@ -18,17 +18,16 @@ package-job:
   script:
     - echo "Packaging doliappeasyconnect module ..."
     - apt-get update -q && apt-get install -y -q zip
-    - mkdir artifacts
     - cp LICENSE.md doliappeasyconnect/LICENSE.md
     - cp README.md doliappeasyconnect/README.md
     - cp CHANGELOG.md doliappeasyconnect/Changelog.md
-    - zip -r ./artifacts/module_doliappeasyconnect-'$CI_COMMIT_TAG'.zip ./doliappeasyconnect/
+    - zip -r ./artifacts/module_doliappeasyconnect-'$CI_COMMIT_SHORT_SHA'.zip ./doliappeasyconnect/
     - echo "doliappeasyconnect module packaged."
   artifacts:
     name: '$CI_JOB_NAME $CI_COMMIT_SHORT_SHA'
     untracked: false
     paths:
-      - artifacts/
+      - /
 
 release_job:
   stage: release
