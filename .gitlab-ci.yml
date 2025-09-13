@@ -2,6 +2,8 @@
 
 include:
   - component: $CI_SERVER_FQDN/ci-components/scc-code-counter/code-counter@0.1.24
+    rules:
+      - if: $CI_COMMIT_BRANCH == "main"
     inputs:
       SCCCC_CONTAINER_TAG: 0.1.24
       stage: analyze
