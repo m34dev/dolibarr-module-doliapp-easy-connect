@@ -19,12 +19,13 @@ package-job:
     - if: $CI_COMMIT_TAG
   script:
     - echo "Packaging doliappeasyconnect module ..."
-    - apt-get update -q && apt-get install -y -q zip
+    - apt-get update -q && apt-get install -y -q zip && apt-get install -y -q curl
     - mkdir artifacts
     - cp LICENSE.md doliappeasyconnect/LICENSE.md
     - cp README.md doliappeasyconnect/README.md
     - cp CHANGELOG.md doliappeasyconnect/Changelog.md
-    - zip -r "./artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip" ./doliappeasyconnect/
+    - 'zip -r "./artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip" ./doliappeasyconnect/'
+    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/doliappeasyconnect/${CI_COMMIT_TAG}/module_doliappeasyconnect-$CI_COMMIT_TAG.zip"'
     - echo "doliappeasyconnect module packaged."
   artifacts:
     name: '$CI_JOB_NAME $CI_COMMIT_SHORT_SHA'
@@ -40,13 +41,13 @@ release_job:
   script:
     - echo "Running doliappeasyconnect module release job"
   dependencies:
-      - package-job
+    - package-job
   release:                               # See https://docs.gitlab.com/ee/ci/yaml/#release for available properties
     tag_name: '$CI_COMMIT_TAG'
     description: 'Release created from CI/CD'
     ref: '$CI_COMMIT_SHA'
     assets:
       links:
-        - name: 'doliappeasyconnect $CI_COMMIT_TAG'
-          url: 'https://lab.frogg.it/dolibarr/doliappeasyconnect/-/jobs/$CI_JOB_ID/artifacts/download'
+        - name: 'module_doliappeasyconnect-$CI_COMMIT_TAG'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/doliappeasyconnect/${CI_COMMIT_TAG}/module_doliappeasyconnect-$CI_COMMIT_TAG.zip'
           link_type: package
