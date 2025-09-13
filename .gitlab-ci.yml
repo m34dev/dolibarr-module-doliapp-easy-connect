@@ -24,7 +24,7 @@ package-job:
     - cp LICENSE.md doliappeasyconnect/LICENSE.md
     - cp README.md doliappeasyconnect/README.md
     - cp CHANGELOG.md doliappeasyconnect/Changelog.md
-    - zip -r "./artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip" ./doliappeasyconnect/
+    - 'zip -r "./artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip" ./doliappeasyconnect/'
     - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "artifacts/module_doliappeasyconnect-$CI_COMMIT_TAG.zip" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/doliappeasyconnect/${CI_COMMIT_TAG}/module_doliappeasyconnect-$CI_COMMIT_TAG.zip"'
     - echo "doliappeasyconnect module packaged."
   artifacts:
@@ -48,6 +48,6 @@ release_job:
     ref: '$CI_COMMIT_SHA'
     assets:
       links:
-        - name: 'doliappeasyconnect $CI_COMMIT_TAG'
+        - name: 'module_doliappeasyconnect-$CI_COMMIT_TAG'
           url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/doliappeasyconnect/${CI_COMMIT_TAG}/module_doliappeasyconnect-$CI_COMMIT_TAG.zip'
           link_type: package
