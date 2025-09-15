@@ -1,14 +1,14 @@
 # Translation file
 
 # Module label 'ModuleDoliAppEasyConnectName'
-ModuleDoliAppEasyConnectName = DoliApp Connexion Facile
+ModuleDoliAppEasyConnectName = DoliApp Easy Connect
 # Module description 'ModuleDoliAppEasyConnectDesc'
 ModuleDoliAppEasyConnectDesc = Vérification des prérequis pour l'application mobile DoliApp
 
 #
 # Admin page
 #
-DoliAppEasyConnectSetup = DoliApp Connexion Facile - Vérification des prérequis
+DoliAppEasyConnectSetup = DoliApp Easy Connect - Vérification des prérequis
 Settings = Settings
 DoliAppEasyConnectSetupPage = Vérification des prérequis pour DoliApp. Pour un fonctionnement optimal de DoliApp ces vérifications doivent être positifs.
 PrerequisitesChecks = Vérifications prérequis
