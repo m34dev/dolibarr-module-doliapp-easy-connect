@@ -13,6 +13,10 @@ You can download DoliApp for iOS/iPadOS from the Apple App Store here https://do
 Prerequisites: You must have Dolibarr ERP & CRM software installed. You can download it from [Dolibarr.org](https://www.dolibarr.org).
 You can also get a ready-to-use instance in the cloud from https://saas.dolibarr.org
 
+### Download the module
+
+You can download the module package from the official Dolibarr marketplace [Dolistore](https://www.dolistore.com) or from the [release section of this repository](https://lab.frogg.it/dolibarr/doliappeasyconnect/-/releases)
+
 ### From the ZIP file and GUI interface
 
 If the module is a ready-to-deploy zip file, so with a name `module_doliappeasyconnect-1.0.0.zip` (e.g., when downloading it from a marketplace like [Dolistore](https://www.dolistore.com)),
