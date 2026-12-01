@@ -76,9 +76,9 @@ class modDoliAppEasyConnect extends DolibarrModules
 		$this->editor_squarred_logo = 'logoSquareM34D.png@doliappeasyconnect';					// Must be image filename into the module/img directory followed with @modulename. Example: 'myimage.png@doliappeasyconnect'
 
 		// Possible values for version are: 'development', 'experimental', 'dolibarr', 'dolibarr_deprecated', 'experimental_deprecated' or a version string like 'x.y.z'
-		$this->version = '1.0.9';
+		$this->version = '1.1.0';
 		// Url to the file with your last numberversion of this module
-		$this->url_last_version = 'https://lab.frogg.it/dolibarr/doliappeasyconnect/-/blob/main/versionmodule.txt';
+		$this->url_last_version = 'https://github.com/m34dev/dolibarr-module-doliapp-easy-connect/raw/refs/heads/main/versionmodule.txt';
 
 		// Key used in llx_const table to save module status enabled/disabled (where DOLIAPPEASYCONNECT is value of property name of module in uppercase)
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
@@ -189,6 +189,8 @@ class modDoliAppEasyConnect extends DolibarrModules
 		// Array to add new pages in new tabs
 		/* BEGIN MODULEBUILDER TABS */
 		$this->tabs = array();
+		// DoliApp tab on user cards: prerequisites summary and connection QR code (the QR code is only shown on the user's own card)
+		$this->tabs[] = array('data' => 'user:+doliapp:DoliAppUserTabTitle:doliappeasyconnect@doliappeasyconnect:isModEnabled(\'doliappeasyconnect\'):/doliappeasyconnect/user_doliapp.php?id=__ID__');
 		/* END MODULEBUILDER TABS */
 		// Example:
 		// To add a new tab identified by code tabname1

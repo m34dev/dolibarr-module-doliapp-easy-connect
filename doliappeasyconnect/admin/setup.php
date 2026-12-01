@@ -109,57 +109,43 @@ if (!$user->admin) {
 }
 
 // Perform DoliApp prerequisites checks
-$dolibarrServerURL = $_SERVER['SERVER_NAME'];
-$dolibarrVersion = DOL_VERSION;
-$dolibarrVersionCompatibleDoliApp = checkDolibarrVersionCompatibleDoliApp();
-$dolibarrAPIEnabled = checkDolibarrAPIEnabled();
-$dolibarrAPILoginDisabled = checkDolibarrAPILoginDisabled();
+$dolibarrAPIEnabled = isModEnabled('api');
+$dolibarrAPILoginAvailable = doliappeasyconnectIsAPILoginAvailable();
 
-// Enter here all parameters in your setup page
+// Live API test, only on demand because it calls the server over the network
+$apiTest = null;
+if ($action == 'testapi' && $dolibarrAPIEnabled) {
+	$apiTest = doliappeasyconnectTestAPI();
+}
 
-// Dolibarr server checks
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRSERVERCHECK');
-$item->setAsTitle();
+$checks = doliappeasyconnectGetChecks(true, $apiTest);
+$checksPassed = (doliappeasyconnectWorstStatus($checks) != 'ko');
 
-// Dolibarr URL check
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRURLCHECK');
-$item->fieldValue = $dolibarrServerURL;
-$item->fieldAttr['readonly'] = 'readonly';
-$item->helpText = $langs->transnoentities('DolibarrUrlCheckHelpMessage');
+// Connection QR code of the administrator, only shown after a click, which creates an API key when there is none
+$showQR = ($action == 'showqr' && $checksPassed && doliappeasyconnectPrepareQRCode($user));
 
-// Dolibarr version check
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK');
-$item->fieldValue = $dolibarrVersion;
-$item->fieldAttr['readonly'] = 'readonly';
-$item->helpText = $langs->transnoentities('DolibarrVersionCheckHelpMessage');
-$item->cssClass = $dolibarrVersionCompatibleDoliApp ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
-
-// Dolibarr API checks
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPICHECK');
-$item->setAsTitle();
-
-// Dolibarr API check
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPIMODULECHECK');
-$item->fieldValue = $dolibarrAPIEnabled ? $langs->trans('Enabled') : $langs->trans('Disabled');;
-$item->fieldAttr['readonly'] = 'readonly';
-$item->helpText = $langs->transnoentities('DolibarrApiModuleCheckHelpMessage');
-$item->cssClass = $dolibarrAPIEnabled ? 'doliappeasyconnectCompatibilityOK' : 'doliappeasyconnectCompatibilityKO';
-
-// Dolibarr API login check
-$item = $formSetup->newItem('DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK');
-$item->fieldValue = $dolibarrAPILoginDisabled ? $langs->trans('Disabled') : $langs->trans('Available');;
-$item->fieldAttr['readonly'] = 'readonly';
-$item->helpText = $langs->transnoentities('DolibarrApiLoginCheckHelpMessage');
-$item->cssClass = $dolibarrAPILoginDisabled ? 'doliappeasyconnectCompatibilityWarning' : 'doliappeasyconnectCompatibilityOK';
+foreach ($checks as $checkKey => $check) {
+	$item = $formSetup->newItem($checkKey);
+	if (!empty($check['title'])) {
+		$item->setAsTitle();
+		continue;
+	}
+	$item->fieldValue = $check['value'];
+	$item->fieldAttr['readonly'] = 'readonly';
+	$item->helpText = $check['help'];
+	$item->cssClass = doliappeasyconnectStatusCss($check['status']);
+}
 
 // End of definition of parameters
 
+$formSetup->htmlOutputMoreButton = '';
 if (!$dolibarrAPIEnabled) {
-	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('ActivateAPIModule'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');;
-}
-
-if ($dolibarrAPIEnabled && $dolibarrAPILoginDisabled) {
-	$formSetup->htmlOutputMoreButton = dolGetButtonAction($langs->trans('ActivateAPILogin'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapilogin&token='.newToken(), 'action-activate-api-login');;
+	$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('ActivateAPIModule'), '', 'default', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');
+} else {
+	if (!$dolibarrAPILoginAvailable) {
+		$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('ActivateAPILogin'), '', 'default', $_SERVER['PHP_SELF'].'?action=activateapilogin&token='.newToken(), 'action-activate-api-login');
+	}
+	$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('TestAPIConnection'), '', 'default', $_SERVER['PHP_SELF'].'?action=testapi&token='.newToken(), 'action-test-api');
 }
 
 $setupnotempty += count($formSetup->items);
@@ -284,6 +270,11 @@ if ($action == 'updateMask') {
 		$constforval = 'DOLIAPPEASYCONNECT_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
 		dolibarr_del_const($db, $constforval, $conf->entity);
 	}
+} elseif (in_array($action, array('activateapimodule', 'activateapilogin')) && !doliappeasyconnectCheckToken()) {
+	// Actions changing the setup are sent by links: refuse them without the token of the previous page
+	setEventMessages($langs->trans("DoliAppEasyConnectBadToken"), null, 'errors');
+	header("Location: ".$_SERVER["PHP_SELF"]);
+	exit;
 } elseif ($action == 'activateapimodule') {
 	$resarray = activateModule('modApi');
 	if (!empty($resarray['errors'])) {
@@ -291,16 +282,25 @@ if ($action == 'updateMask') {
 	} else {
 		setEventMessages($langs->trans("APIModuleEnabled"), null, 'mesgs');
 	}
-	header("Location: ".$_SERVER["PHP_SELF"].'?token='.newToken());
+	header("Location: ".$_SERVER["PHP_SELF"]);
 	exit;
-}  elseif ($action == 'activateapilogin') {
-	$res = dolibarr_set_const($db, 'API_DISABLE_LOGIN_API', '0', 'chaine', 0, '', $conf->entity);
-	if ($res == 1) {
+} elseif ($action == 'activateapilogin') {
+	if (doliappeasyconnectUsesEnableLoginAPI()) {
+		// Dolibarr v24+: the login API is off unless this constant is a non-zero number
+		$res = dolibarr_set_const($db, 'API_ENABLE_LOGIN_API', '1', 'chaine', 0, '', $conf->entity);
+	} else {
+		// Earlier versions: the login API is on unless this constant is set, for this company or for all of them (entity 0)
+		$res = dolibarr_del_const($db, 'API_DISABLE_LOGIN_API', $conf->entity);
+		if ($res > 0) {
+			$res = dolibarr_del_const($db, 'API_DISABLE_LOGIN_API', 0);
+		}
+	}
+	if ($res > 0) {
 		setEventMessages($langs->trans("APILoginEnabled"), null, 'mesgs');
 	} else {
-		setEventMessages($langs->trans("EnableAPILoginError"), [], 'errors');
+		setEventMessages($langs->trans("EnableAPILoginError"), null, 'errors');
 	}
-	header("Location: ".$_SERVER["PHP_SELF"].'?token='.newToken());
+	header("Location: ".$_SERVER["PHP_SELF"]);
 	exit;
 }
 
@@ -604,7 +604,7 @@ foreach ($myTmpObjects as $myTmpObjectKey => $myTmpObjectArray) {
 if (empty($setupnotempty)) {
 	print '<br>'.$langs->trans("NothingToSetup");
 }
-if ($dolibarrVersionCompatibleDoliApp && $dolibarrAPIEnabled) {
+if ($checksPassed) {
 	$checkPicto = img_picto('', 'check', 0, 0, 0, 1);
 	echo '<div class="titre center">
 			<span class="valignmiddle">'.$checkPicto.' '.$langs->trans('DownloadDoliApp').'</span><br><br>
@@ -612,6 +612,10 @@ if ($dolibarrVersionCompatibleDoliApp && $dolibarrAPIEnabled) {
 					<img src="'.$langs->trans('DownloadDoliAppLinkImg').'" alt="'.$langs->trans('DownloadDoliAppLinkImgAlt').'" style="width: 259px; height: 82px; vertical-align: middle; object-fit: contain;" />
 				</a>
 		</div>';
+
+	// Connection QR code of the administrator
+	print '<br>';
+	doliappeasyconnectPrintConnectBlock($user, $_SERVER['PHP_SELF'].'?', $showQR);
 }
 
 // Page end

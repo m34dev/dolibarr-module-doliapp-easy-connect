@@ -4,6 +4,10 @@
 
 DoliApp Easy Connect is a third party Dolibarr module that allows you to check the prerequisites for using the DoliApp mobile application with your Dolibarr server.
 
+- Checks the Dolibarr version, server address, API module, API login and API settings, with a live API connection test
+- Shows a personal connection QR code, holding the server address and the user's API key, to connect DoliApp in one scan
+- Adds a DoliApp tab to user cards so every user can find their own connection QR code
+
 Find out more on DoliApp here https://doliapp.eu
 
 You can download DoliApp for iOS/iPadOS from the Apple App Store here https://download.doliapp.eu
@@ -12,6 +16,10 @@ You can download DoliApp for iOS/iPadOS from the Apple App Store here https://do
 
 Prerequisites: You must have Dolibarr ERP & CRM software installed. You can download it from [Dolibarr.org](https://www.dolibarr.org).
 You can also get a ready-to-use instance in the cloud from https://saas.dolibarr.org
+
+### Download the module
+
+You can download the module package from the official Dolibarr marketplace [Dolistore](https://www.dolistore.com) or from the [release section of this repository](https://github.com/m34dev/dolibarr-module-doliapp-easy-connect/releases)
 
 ### From the ZIP file and GUI interface
 
