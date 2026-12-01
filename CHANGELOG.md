@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Connection QR code holding the server address and the user's API key, to scan from DoliApp
 - DoliApp tab on user cards with a prerequisites summary and the user's own connection QR code
-- Button to generate an API key for DoliApp when the user has none
+- API key created automatically when a user without one shows their connection QR code
 - Live API connection test, run on demand from the prerequisites page
 - API settings checks: IP address restriction, maintenance lock and API compression
 

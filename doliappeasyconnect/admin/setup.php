@@ -118,11 +118,11 @@ if ($action == 'testapi' && $dolibarrAPIEnabled) {
 	$apiTest = doliappeasyconnectTestAPI();
 }
 
-// Connection QR code of the administrator, only shown after a click
-$showQR = ($action == 'showqr' && doliappeasyconnectCheckToken());
-
 $checks = doliappeasyconnectGetChecks(true, $apiTest);
 $checksPassed = (doliappeasyconnectWorstStatus($checks) != 'ko');
+
+// Connection QR code of the administrator, only shown after a click, which creates an API key when there is none
+$showQR = ($action == 'showqr' && $checksPassed && doliappeasyconnectPrepareQRCode($user));
 
 foreach ($checks as $checkKey => $check) {
 	$item = $formSetup->newItem($checkKey);
@@ -270,7 +270,7 @@ if ($action == 'updateMask') {
 		$constforval = 'DOLIAPPEASYCONNECT_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
 		dolibarr_del_const($db, $constforval, $conf->entity);
 	}
-} elseif (in_array($action, array('activateapimodule', 'activateapilogin', 'generateapikey')) && !doliappeasyconnectCheckToken()) {
+} elseif (in_array($action, array('activateapimodule', 'activateapilogin')) && !doliappeasyconnectCheckToken()) {
 	// Actions changing the setup are sent by links: refuse them without the token of the previous page
 	setEventMessages($langs->trans("DoliAppEasyConnectBadToken"), null, 'errors');
 	header("Location: ".$_SERVER["PHP_SELF"]);
@@ -301,16 +301,6 @@ if ($action == 'updateMask') {
 		setEventMessages($langs->trans("EnableAPILoginError"), null, 'errors');
 	}
 	header("Location: ".$_SERVER["PHP_SELF"]);
-	exit;
-} elseif ($action == 'generateapikey') {
-	// New API key for the administrator, then show the QR code holding it
-	if (doliappeasyconnectGenerateAPIKey($user, $user) > 0) {
-		setEventMessages($langs->trans("APIKeyGenerated"), null, 'mesgs');
-		header("Location: ".$_SERVER["PHP_SELF"].'?action=showqr&token='.newToken());
-	} else {
-		setEventMessages($langs->trans("APIKeyGenerationError"), null, 'errors');
-		header("Location: ".$_SERVER["PHP_SELF"]);
-	}
 	exit;
 }
 

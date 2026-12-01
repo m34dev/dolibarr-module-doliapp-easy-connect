@@ -440,6 +440,25 @@ function doliappeasyconnectGenerateAPIKey(User $targetUser, User $fuser): int
 }
 
 /**
+ * Make sure a user has an API key for the connection QR code, creating one when the user has none
+ *
+ * @param	User	$targetUser		User the QR code is for, updated in memory when a key is created
+ * @param	User	$fuser			User making the change
+ * @return	int		1 if the user already had a key, 2 if a key was created,
+ *					0 if no key can be read or created (keys in the token table), <0 on error
+ */
+function doliappeasyconnectEnsureAPIKey(User $targetUser, User $fuser): int
+{
+	if (doliappeasyconnectUserAPIKey($targetUser) !== '') {
+		return 1;
+	}
+	if (!doliappeasyconnectCanGenerateAPIKey()) {
+		return 0;
+	}
+	return doliappeasyconnectGenerateAPIKey($targetUser, $fuser) > 0 ? 2 : -1;
+}
+
+/**
  * Content of the connection QR code read by DoliApp
  *
  * Format: https://doliapp.eu/connect#server=<address>&apikey=<key>
@@ -447,16 +466,35 @@ function doliappeasyconnectGenerateAPIKey(User $targetUser, User $fuser): int
  * even when the code is opened in a web browser.
  *
  * @param	string	$serverURL	Dolibarr address
- * @param	string	$apiKey		API key, empty to only give the address
+ * @param	string	$apiKey		API key of the user
  * @return	string
  */
-function doliappeasyconnectQRPayload(string $serverURL, string $apiKey = ''): string
+function doliappeasyconnectQRPayload(string $serverURL, string $apiKey): string
 {
-	$fragment = 'server='.rawurlencode($serverURL);
-	if ($apiKey !== '') {
-		$fragment .= '&apikey='.rawurlencode($apiKey);
+	return DOLIAPPEASYCONNECT_QR_BASE_URL.'#server='.rawurlencode($serverURL).'&apikey='.rawurlencode($apiKey);
+}
+
+/**
+ * Handle the request to show the connection QR code: check the token and create an API key when the user has none
+ *
+ * @param	User	$targetUser		User the QR code is for, must be the logged in user
+ * @return	bool	True when the QR code can be shown
+ */
+function doliappeasyconnectPrepareQRCode(User $targetUser): bool
+{
+	global $langs, $user;
+
+	if ($targetUser->id != $user->id || !doliappeasyconnectCheckToken()) {
+		return false;
 	}
-	return DOLIAPPEASYCONNECT_QR_BASE_URL.'#'.$fragment;
+
+	$result = doliappeasyconnectEnsureAPIKey($targetUser, $user);
+	if ($result == 2) {
+		setEventMessages($langs->trans('APIKeyGenerated'), null, 'mesgs');
+	} elseif ($result < 0) {
+		setEventMessages($langs->trans('APIKeyGenerationError'), $targetUser->errors, 'errors');
+	}
+	return $result > 0;
 }
 
 /**
@@ -503,6 +541,7 @@ function doliappeasyconnectQRCodeSVG(string $payload, string $label, int $module
  * Print the "Connect DoliApp" block with the connection QR code of a user
  *
  * The QR code holds the user's API key: it is only shown to the user, after a click, never to someone else.
+ * The click creates an API key when the user has none, see doliappeasyconnectPrepareQRCode().
  *
  * @param	User	$targetUser		User the QR code is for
  * @param	string	$pageURL		Page URL ending with '?' or '&', where 'action=...&token=...' is added
@@ -524,32 +563,32 @@ function doliappeasyconnectPrintConnectBlock(User $targetUser, string $pageURL, 
 		return;
 	}
 
-	if (!$showQR) {
-		print '<div class="opacitymedium">'.$langs->trans('ConnectDoliAppIntro').'</div><br>';
+	$apiKey = doliappeasyconnectUserAPIKey($targetUser);
+
+	// No key to read and none can be created: keys are stored hashed in the token table
+	if ($apiKey === '' && !doliappeasyconnectCanGenerateAPIKey()) {
+		print '<div class="info inline-block">'.$langs->trans('ConnectionQRCodeUnavailable').'</div><br><br>';
+		print '<a class="butAction" href="'.DOL_URL_ROOT.'/user/card.php?id='.((int) $targetUser->id).'">'.$langs->trans('OpenUserCardForAPIKey').'</a>';
+		print '</div>';
+		return;
+	}
+
+	if (!$showQR || $apiKey === '') {
+		print '<div class="opacitymedium">'.$langs->trans('ConnectDoliAppIntro').'</div>';
+		if ($apiKey === '') {
+			print '<div class="opacitymedium">'.$langs->trans('ConnectDoliAppIntroNewKey').'</div>';
+		}
+		print '<br>';
 		print dolGetButtonAction($langs->trans('ShowConnectionQRCode'), '', 'default', $pageURL.'action=showqr&token='.newToken(), 'action-show-qr');
 		print '</div>';
 		return;
 	}
 
-	$apiKey = doliappeasyconnectUserAPIKey($targetUser);
 	$payload = doliappeasyconnectQRPayload(doliappeasyconnectServerURL(), $apiKey);
 
-	if ($apiKey !== '') {
-		print '<div class="warning inline-block">'.img_warning('', '', 'pictowarning pictofixedwidth').$langs->trans('ConnectionQRCodeWarning').'</div><br>';
-	} else {
-		print '<div class="info inline-block">'.$langs->trans('ConnectionQRCodeNoAPIKey').'</div><br>';
-	}
-
+	print '<div class="warning inline-block">'.img_warning('', '', 'pictowarning pictofixedwidth').$langs->trans('ConnectionQRCodeWarning').'</div><br>';
 	print '<div class="doliappeasyconnectQRCodeContainer">'.doliappeasyconnectQRCodeSVG($payload, $langs->transnoentities('ConnectDoliAppTitle')).'</div>';
 	print '<div class="opacitymedium">'.$langs->trans('ConnectionQRCodeHowTo').'</div><br>';
-
-	if ($apiKey === '') {
-		if (doliappeasyconnectCanGenerateAPIKey()) {
-			print dolGetButtonAction($langs->trans('GenerateAPIKeyForDoliApp'), '', 'default', $pageURL.'action=generateapikey&token='.newToken(), 'action-generate-api-key');
-		} else {
-			print '<a class="butAction" href="'.DOL_URL_ROOT.'/user/card.php?id='.((int) $targetUser->id).'">'.$langs->trans('OpenUserCardForAPIKey').'</a>';
-		}
-	}
 	print dolGetButtonAction($langs->trans('HideConnectionQRCode'), '', 'default', preg_replace('/[?&]$/', '', $pageURL), 'action-hide-qr');
 	print '</div>';
 }

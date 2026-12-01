@@ -96,24 +96,8 @@ $pageURL = $_SERVER['PHP_SELF'].'?id='.((int) $object->id).'&';
  * Actions
  */
 
-$showQR = false;
-if ($isOwnCard && $action == 'showqr') {
-	$showQR = doliappeasyconnectCheckToken();
-} elseif ($isOwnCard && $action == 'generateapikey') {
-	if (!doliappeasyconnectCheckToken()) {
-		setEventMessages($langs->trans('DoliAppEasyConnectBadToken'), null, 'errors');
-		header('Location: '.$_SERVER['PHP_SELF'].'?id='.((int) $object->id));
-		exit;
-	}
-	if (doliappeasyconnectGenerateAPIKey($object, $user) > 0) {
-		setEventMessages($langs->trans('APIKeyGenerated'), null, 'mesgs');
-		header('Location: '.$pageURL.'action=showqr&token='.newToken());
-	} else {
-		setEventMessages($langs->trans('APIKeyGenerationError'), $object->errors, 'errors');
-		header('Location: '.$_SERVER['PHP_SELF'].'?id='.((int) $object->id));
-	}
-	exit;
-}
+// Show the QR code after a click, creating an API key when the user has none
+$showQR = ($isOwnCard && $action == 'showqr' && isModEnabled('api') && doliappeasyconnectPrepareQRCode($object));
 
 
 /*
