@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- Connection QR code holding the server address and the user's API key, to scan from DoliApp
+- DoliApp tab on user cards with a prerequisites summary and the user's own connection QR code
+- Button to generate an API key for DoliApp when the user has none
+- Live API connection test, run on demand from the prerequisites page
+- API settings checks: IP address restriction, maintenance lock and API compression
+
+### Changed
+- Supported Dolibarr versions updated to v18 up to v25, with a warning for newer untested versions
+- API login check and activation use API_ENABLE_LOGIN_API on Dolibarr v24 and later
+- Server address check uses the Dolibarr address and flags local addresses, private networks and missing HTTPS
+- Setup actions changing the configuration now check the security token
+
 ## [1.0.10] - 2025-09-15
 
 ### Changed

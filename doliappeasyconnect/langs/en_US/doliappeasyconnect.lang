@@ -3,7 +3,7 @@
 # Module label 'ModuleDoliAppEasyConnectName'
 ModuleDoliAppEasyConnectName = DoliApp Easy Connect
 # Module description 'ModuleDoliAppEasyConnectDesc'
-ModuleDoliAppEasyConnectDesc = Prerequisites check for DoliApp mobile application
+ModuleDoliAppEasyConnectDesc = Prerequisites check and connection QR code for the DoliApp mobile application
 
 #
 # Admin page
@@ -13,22 +13,91 @@ Settings = Settings
 DoliAppEasyConnectSetupPage = Check prerequisites for DoliApp. For an optimal experience all checks must be positive.
 PrerequisitesChecks = Prerequisites Checks
 Prerequisites = Prerequisites
+DoliAppEasyConnectBadToken = The link has expired. Please try again.
+
+# Dolibarr server
 DOLIAPPEASYCONNECT_DOLIBARRSERVERCHECK = Dolibarr server
 DOLIAPPEASYCONNECT_DOLIBARRURLCHECK = Server address
-DolibarrUrlCheckHelpMessage = Your Dolibarr server URL address must be accessible from the internet or over VPN for DoliApp to work.
+DolibarrUrlCheckHelpMessage = This is the address to type in DoliApp. It must be reachable from the internet, or over a VPN, for DoliApp to work.
+DolibarrUrlCheckLocalhost = This address only works on the server itself: phones can't reach it. Open Dolibarr with its public address, or set the right address in the conf.php file (dolibarr_main_url_root).
+DolibarrUrlCheckPrivate = This address only works on your local network. DoliApp can only connect from the same network or over a VPN.
+DolibarrUrlCheckNoHTTPS = This address doesn't use HTTPS: data, passwords and API keys are sent unencrypted. Please ask your systems administrator or Dolibarr provider to set up HTTPS.
 DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK = Dolibarr version
-DolibarrVersionCheckHelpMessage = DoliApp is compatible with Dolibarr v18 upto v22. If you are using an older version, please check with you systems administrator or Dolibarr provider for an upgrade.
+DolibarrVersionCheckHelpMessage = DoliApp is compatible with Dolibarr v%s up to v%s. If you are using an older version, please check with your systems administrator or Dolibarr provider for an upgrade.
+DolibarrVersionNewerThanTested = Your version is newer than v%s: DoliApp hasn't been tested with it yet, some features may not work.
+
+# Dolibarr API
 DOLIAPPEASYCONNECT_DOLIBARRAPICHECK = Dolibarr API
 DOLIAPPEASYCONNECT_DOLIBARRAPIMODULECHECK = API module
 DolibarrApiModuleCheckHelpMessage = DoliApp requires the Dolibarr API module to be enabled.
 DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK = API login
-DolibarrApiLoginCheckHelpMessage = DoliApp works better when API login is available. If API_DISABLE_LOGIN_API constant is enabled, please connect DoliApp directly with an API key.
+DolibarrApiLoginCheckHelpMessage = Lets DoliApp sign in with a username and password. When the API_DISABLE_LOGIN_API constant is set, connect DoliApp with an API key instead (more secure, see the QR code below).
+DolibarrApiLoginCheckHelpMessageEnable = Lets DoliApp sign in with a username and password. Since Dolibarr v24 this needs the API_ENABLE_LOGIN_API constant set to 1. Without it, connect DoliApp with an API key instead (more secure, see the QR code below).
 APIModuleEnabled = API module enabled
 ActivateAPIModule = Activate API module
 ActivateAPILogin = Activate API login
 APILoginEnabled = API login enabled
 EnableAPILoginError = Activate API login error
+
+# Live API test
+DOLIAPPEASYCONNECT_DOLIBARRAPITESTCHECK = API connection test
+TestAPIConnection = Test API connection
+ApiTestNotRun = Not tested yet
+ApiTestNotRunHelp = Click "Test API connection" to check that the web server lets requests reach the Dolibarr API.
+ApiTestFarNote = This test runs from the server itself: it can't check that phones reach the server from the internet.
+ApiTestOK = The API answers
+ApiTestOKHelp = The web server lets requests reach the Dolibarr API.
+ApiTestModuleDisabled = API module disabled
+ApiTestNotAPI = No API answer (HTTP %s)
+ApiTestWebServerHelp = %s didn't answer like the Dolibarr API. Your web server (Apache, Nginx), a proxy or .htaccess rules must let requests reach the api folder of Dolibarr.
+ApiTestServerError = Server error (HTTP %s)
+ApiTestServerErrorHelp = The server had an error while answering. Check the web server and Dolibarr logs.
+ApiTestUnexpected = Unexpected answer (HTTP %s)
+ApiTestCertificate = Certificate error
+ApiTestCertificateHelp = The HTTPS certificate of the server isn't valid or trusted, and DoliApp will refuse it: %s
+ApiTestUnreachable = Server unreachable from itself
+ApiTestUnreachableHelp = The server couldn't call %s (%s). This happens when the server can't reach its own public address: test with DoliApp from your phone.
+
+# API settings
+DOLIAPPEASYCONNECT_DOLIBARRAPISETTINGSCHECK = API settings
+DOLIAPPEASYCONNECT_APIRESTRICTONIPCHECK = IP address restriction
+ApiNoIPRestriction = No restriction
+ApiRestrictOnIPHelpMessage = The API_RESTRICT_ON_IP constant limits API access to some IP addresses. Phones change IP address when moving between networks, so DoliApp may be blocked. Change it in the API module settings.
+DOLIAPPEASYCONNECT_MAINTENANCELOCKCHECK = Maintenance lock
+DoliAppNotLocked = Not locked
+MaintenanceLockHelpMessage = When the MAIN_ONLY_LOGIN_ALLOWED constant is set, Dolibarr is locked for maintenance and only the listed users can sign in. Remove it in Setup > Other setup once the maintenance is over.
+DOLIAPPEASYCONNECT_APICOMPRESSIONCHECK = API compression
+ApiCompressionHelpMessage = If DoliApp can't read the server's answers, set the API_DISABLE_COMPRESSION constant to 1 in Setup > Other setup.
+
+# Download
 DownloadDoliApp = Your Dolibarr is compatible with DoliApp. Download the app for iOS/iPadOS from the Apple App Store.
 DownloadDoliAppLink = https://apps.apple.com/fr/app/doliapp/id6744886071?itscg=30200&itsct=apps_box_badge&mttnsubad=6744886071
 DownloadDoliAppLinkImg = https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1754179200
 DownloadDoliAppLinkImgAlt = Download on the App Store
+
+#
+# Connection QR code
+#
+DoliApp = DoliApp
+ConnectDoliAppTitle = Connect DoliApp with a QR code
+ConnectDoliAppIntro = Show your personal QR code, then scan it from the DoliApp sign-in screen to connect without typing the server address and API key.
+ConnectDoliAppOnlyOwnCard = The connection QR code holds a personal API key: it is only shown to %s, on their own user card.
+ShowConnectionQRCode = Show my connection QR code
+HideConnectionQRCode = Hide the QR code
+ConnectionQRCodeWarning = This QR code holds your personal API key: anyone scanning it can use Dolibarr as you. Don't share it, print it or take a screenshot.
+ConnectionQRCodeNoAPIKey = You don't have an API key yet: this QR code only fills in the server address. Generate an API key to connect DoliApp in one scan.
+ConnectionQRCodeHowTo = In DoliApp, open the sign-in screen and scan this QR code.
+GenerateAPIKeyForDoliApp = Generate an API key
+OpenUserCardForAPIKey = Create an API key from your user card
+APIKeyGenerated = API key generated
+APIKeyGenerationError = The API key couldn't be generated
+
+#
+# User card tab
+#
+DoliAppUserTabTitle = DoliApp
+DoliAppUserTabChecks = DoliApp prerequisites
+DoliAppUserTabAllChecks = See all checks
+DoliAppStatusOK = OK
+DoliAppStatusWarning = Warning
+DoliAppStatusKO = Not compatible

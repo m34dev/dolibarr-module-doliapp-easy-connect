@@ -107,17 +107,40 @@ div.mainmenu.doliappeasyconnect {
 	background-image: none;
 }
 
-input.doliappeasyconnectCompatibilityOK {
+input.doliappeasyconnectCompatibilityOK,
+span.doliappeasyconnectCompatibilityOK {
     color: white;
     background-color: green;
 }
 
-input.doliappeasyconnectCompatibilityKO {
+input.doliappeasyconnectCompatibilityKO,
+span.doliappeasyconnectCompatibilityKO {
     color: white;
     background-color: red;
 }
 
-input.doliappeasyconnectCompatibilityWarning {
+input.doliappeasyconnectCompatibilityWarning,
+span.doliappeasyconnectCompatibilityWarning {
     color: white;
     background-color: orange;
+}
+
+span.doliappeasyconnectStatus {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+div.doliappeasyconnectConnect {
+    margin: 10px 0 20px;
+}
+
+div.doliappeasyconnectQRCodeContainer {
+    margin: 15px 0 10px;
+}
+
+svg.doliappeasyconnectQRCode {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
 }

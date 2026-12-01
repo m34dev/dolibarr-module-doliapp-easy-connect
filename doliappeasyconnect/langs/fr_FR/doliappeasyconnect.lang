@@ -3,32 +3,101 @@
 # Module label 'ModuleDoliAppEasyConnectName'
 ModuleDoliAppEasyConnectName = DoliApp Easy Connect
 # Module description 'ModuleDoliAppEasyConnectDesc'
-ModuleDoliAppEasyConnectDesc = Vérification des prérequis pour l'application mobile DoliApp
+ModuleDoliAppEasyConnectDesc = Vérification des prérequis et QR code de connexion pour l'application mobile DoliApp
 
 #
 # Admin page
 #
 DoliAppEasyConnectSetup = DoliApp Easy Connect - Vérification des prérequis
-Settings = Settings
-DoliAppEasyConnectSetupPage = Vérification des prérequis pour DoliApp. Pour un fonctionnement optimal de DoliApp ces vérifications doivent être positifs.
+Settings = Paramètres
+DoliAppEasyConnectSetupPage = Vérification des prérequis pour DoliApp. Pour un fonctionnement optimal de DoliApp ces vérifications doivent être positives.
 PrerequisitesChecks = Vérifications prérequis
 Prerequisites = Prérequis
+DoliAppEasyConnectBadToken = Le lien a expiré. Veuillez réessayer.
+
+# Dolibarr server
 DOLIAPPEASYCONNECT_DOLIBARRSERVERCHECK = Serveur Dolibarr
 DOLIAPPEASYCONNECT_DOLIBARRURLCHECK = Adresse serveur
-DolibarrUrlCheckHelpMessage = Votre adresse URL Dolibarr doit être acessible depuis internet ou à travers un VPN pour que DoliApp puisse fonctionner.
+DolibarrUrlCheckHelpMessage = C'est l'adresse à saisir dans DoliApp. Elle doit être accessible depuis internet, ou à travers un VPN, pour que DoliApp puisse fonctionner.
+DolibarrUrlCheckLocalhost = Cette adresse ne fonctionne que sur le serveur lui-même : les téléphones ne peuvent pas l'atteindre. Ouvrez Dolibarr avec son adresse publique, ou indiquez la bonne adresse dans le fichier conf.php (dolibarr_main_url_root).
+DolibarrUrlCheckPrivate = Cette adresse ne fonctionne que sur votre réseau local. DoliApp ne peut se connecter que depuis le même réseau ou à travers un VPN.
+DolibarrUrlCheckNoHTTPS = Cette adresse n'utilise pas HTTPS : les données, mots de passe et clés API circulent sans chiffrement. Veuillez demander à votre administrateur système ou votre fournisseur Dolibarr de mettre en place HTTPS.
 DOLIAPPEASYCONNECT_DOLIBARRVERSIONCHECK = Version Dolibarr
-DolibarrVersionCheckHelpMessage = DoliApp est compatible de Dolibarr v18 jusqu'à la v22. Si vous utilisez une version plus ancienne, veuillez vérifier avec votre administrateur système ou votre fournisseur Dolibarr pour une mise à niveau.
+DolibarrVersionCheckHelpMessage = DoliApp est compatible de Dolibarr v%s jusqu'à la v%s. Si vous utilisez une version plus ancienne, veuillez vérifier avec votre administrateur système ou votre fournisseur Dolibarr pour une mise à niveau.
+DolibarrVersionNewerThanTested = Votre version est plus récente que la v%s : DoliApp n'a pas encore été testée avec, certaines fonctionnalités peuvent ne pas fonctionner.
+
+# Dolibarr API
 DOLIAPPEASYCONNECT_DOLIBARRAPICHECK = API Dolibarr
 DOLIAPPEASYCONNECT_DOLIBARRAPIMODULECHECK = Module API
 DolibarrApiModuleCheckHelpMessage = Le module API de Dolibarr doit être activé pour que DoliApp puisse fonctionner.
 DOLIAPPEASYCONNECT_DOLIBARRAPILOGINCHECK = Login API
-DolibarrApiLoginCheckHelpMessage = DoliApp fonctionne mieux si le login API est disponible. Si la constante API_DISABLE_LOGIN_API est activée, merci de connecter DoliApp directement avec une clé API.
+DolibarrApiLoginCheckHelpMessage = Permet à DoliApp de se connecter avec un identifiant et un mot de passe. Si la constante API_DISABLE_LOGIN_API est définie, connectez DoliApp avec une clé API (plus sûr, voir le QR code ci-dessous).
+DolibarrApiLoginCheckHelpMessageEnable = Permet à DoliApp de se connecter avec un identifiant et un mot de passe. Depuis Dolibarr v24, la constante API_ENABLE_LOGIN_API doit valoir 1. Sinon, connectez DoliApp avec une clé API (plus sûr, voir le QR code ci-dessous).
 APIModuleEnabled = Module API activé
 ActivateAPIModule = Activer module API
 ActivateAPILogin = Activer login API
 APILoginEnabled = Login API activé
 EnableAPILoginError = Erreur activation login API
+
+# Live API test
+DOLIAPPEASYCONNECT_DOLIBARRAPITESTCHECK = Test de connexion API
+TestAPIConnection = Tester la connexion API
+ApiTestNotRun = Pas encore testé
+ApiTestNotRunHelp = Cliquez sur "Tester la connexion API" pour vérifier que le serveur web laisse les requêtes atteindre l'API Dolibarr.
+ApiTestFarNote = Ce test est fait depuis le serveur lui-même : il ne peut pas vérifier que les téléphones atteignent le serveur depuis internet.
+ApiTestOK = L'API répond
+ApiTestOKHelp = Le serveur web laisse les requêtes atteindre l'API Dolibarr.
+ApiTestModuleDisabled = Module API désactivé
+ApiTestNotAPI = Pas de réponse de l'API (HTTP %s)
+ApiTestWebServerHelp = %s n'a pas répondu comme l'API Dolibarr. Votre serveur web (Apache, Nginx), un proxy ou des règles .htaccess doivent laisser les requêtes atteindre le dossier api de Dolibarr.
+ApiTestServerError = Erreur serveur (HTTP %s)
+ApiTestServerErrorHelp = Le serveur a rencontré une erreur en répondant. Vérifiez les journaux du serveur web et de Dolibarr.
+ApiTestUnexpected = Réponse inattendue (HTTP %s)
+ApiTestCertificate = Erreur de certificat
+ApiTestCertificateHelp = Le certificat HTTPS du serveur n'est pas valide ou pas reconnu, et DoliApp le refusera : %s
+ApiTestUnreachable = Serveur injoignable depuis lui-même
+ApiTestUnreachableHelp = Le serveur n'a pas pu appeler %s (%s). Cela arrive quand le serveur ne peut pas atteindre sa propre adresse publique : testez avec DoliApp depuis votre téléphone.
+
+# API settings
+DOLIAPPEASYCONNECT_DOLIBARRAPISETTINGSCHECK = Paramètres API
+DOLIAPPEASYCONNECT_APIRESTRICTONIPCHECK = Restriction d'adresse IP
+ApiNoIPRestriction = Aucune restriction
+ApiRestrictOnIPHelpMessage = La constante API_RESTRICT_ON_IP limite l'accès à l'API à certaines adresses IP. Les téléphones changent d'adresse IP en changeant de réseau, DoliApp peut donc être bloquée. Modifiez-la dans les paramètres du module API.
+DOLIAPPEASYCONNECT_MAINTENANCELOCKCHECK = Verrouillage maintenance
+DoliAppNotLocked = Non verrouillé
+MaintenanceLockHelpMessage = Quand la constante MAIN_ONLY_LOGIN_ALLOWED est définie, Dolibarr est verrouillé pour maintenance et seuls les utilisateurs listés peuvent se connecter. Supprimez-la dans Configuration > Divers une fois la maintenance terminée.
+DOLIAPPEASYCONNECT_APICOMPRESSIONCHECK = Compression API
+ApiCompressionHelpMessage = Si DoliApp ne peut pas lire les réponses du serveur, ajoutez la constante API_DISABLE_COMPRESSION avec la valeur 1 dans Configuration > Divers.
+
+# Download
 DownloadDoliApp = Votre Dolibarr est compatible avec DoliApp. Téléchargez l'application pour iOS/iPadOS depuis l'Apple App Store.
 DownloadDoliAppLink = https://apps.apple.com/fr/app/doliapp/id6744886071?itscg=30200&itsct=apps_box_badge&mttnsubad=6744886071
 DownloadDoliAppLinkImg = https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/fr-fr?releaseDate=1754179200
 DownloadDoliAppLinkImgAlt = Télécharger dans l’App Store
+
+#
+# Connection QR code
+#
+DoliApp = DoliApp
+ConnectDoliAppTitle = Connecter DoliApp avec un QR code
+ConnectDoliAppIntro = Affichez votre QR code personnel, puis scannez-le depuis l'écran de connexion de DoliApp pour vous connecter sans saisir l'adresse du serveur ni la clé API.
+ConnectDoliAppOnlyOwnCard = Le QR code de connexion contient une clé API personnelle : il n'est affiché qu'à %s, sur sa propre fiche utilisateur.
+ShowConnectionQRCode = Afficher mon QR code de connexion
+HideConnectionQRCode = Masquer le QR code
+ConnectionQRCodeWarning = Ce QR code contient votre clé API personnelle : toute personne qui le scanne peut utiliser Dolibarr en votre nom. Ne le partagez pas, ne l'imprimez pas et n'en faites pas de capture d'écran.
+ConnectionQRCodeNoAPIKey = Vous n'avez pas encore de clé API : ce QR code ne remplit que l'adresse du serveur. Générez une clé API pour connecter DoliApp en un seul scan.
+ConnectionQRCodeHowTo = Dans DoliApp, ouvrez l'écran de connexion et scannez ce QR code.
+GenerateAPIKeyForDoliApp = Générer une clé API
+OpenUserCardForAPIKey = Créer une clé API depuis votre fiche utilisateur
+APIKeyGenerated = Clé API générée
+APIKeyGenerationError = La clé API n'a pas pu être générée
+
+#
+# User card tab
+#
+DoliAppUserTabTitle = DoliApp
+DoliAppUserTabChecks = Prérequis DoliApp
+DoliAppUserTabAllChecks = Voir toutes les vérifications
+DoliAppStatusOK = OK
+DoliAppStatusWarning = Attention
+DoliAppStatusKO = Non compatible
