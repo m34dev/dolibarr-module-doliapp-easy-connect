@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - API login check and activation use API_ENABLE_LOGIN_API on Dolibarr v24 and later
 - Server address check uses the Dolibarr address and flags local addresses, private networks and missing HTTPS
 - Setup actions changing the configuration now check the security token
+- Activate API module and Activate API login buttons show their label instead of a bin icon
+- Update check and release links point to the GitHub repository
 
 ## [1.0.10] - 2025-09-15
 

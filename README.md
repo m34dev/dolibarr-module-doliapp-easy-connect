@@ -19,7 +19,7 @@ You can also get a ready-to-use instance in the cloud from https://saas.dolibarr
 
 ### Download the module
 
-You can download the module package from the official Dolibarr marketplace [Dolistore](https://www.dolistore.com) or from the [release section of this repository](https://lab.frogg.it/dolibarr/doliappeasyconnect/-/releases)
+You can download the module package from the official Dolibarr marketplace [Dolistore](https://www.dolistore.com) or from the [release section of this repository](https://github.com/m34dev/dolibarr-module-doliapp-easy-connect/releases)
 
 ### From the ZIP file and GUI interface
 

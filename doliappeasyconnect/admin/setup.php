@@ -140,10 +140,10 @@ foreach ($checks as $checkKey => $check) {
 
 $formSetup->htmlOutputMoreButton = '';
 if (!$dolibarrAPIEnabled) {
-	$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('ActivateAPIModule'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');
+	$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('ActivateAPIModule'), '', 'default', $_SERVER['PHP_SELF'].'?action=activateapimodule&token='.newToken(), 'action-activate-api-module');
 } else {
 	if (!$dolibarrAPILoginAvailable) {
-		$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('ActivateAPILogin'), '', 'danger', $_SERVER['PHP_SELF'].'?action=activateapilogin&token='.newToken(), 'action-activate-api-login');
+		$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('ActivateAPILogin'), '', 'default', $_SERVER['PHP_SELF'].'?action=activateapilogin&token='.newToken(), 'action-activate-api-login');
 	}
 	$formSetup->htmlOutputMoreButton .= dolGetButtonAction($langs->trans('TestAPIConnection'), '', 'default', $_SERVER['PHP_SELF'].'?action=testapi&token='.newToken(), 'action-test-api');
 }
